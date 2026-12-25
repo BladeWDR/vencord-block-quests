@@ -2,8 +2,6 @@
 
 A Vencord userplugin that completely removes Discord Quests and Discord Orbs from the client—including background network requests, stores, navigation entries, the floating Quest Bar, live stream/activity Quest banners, Orbs wallet/coachmarks, and profile badges.
 
-**Repository:** <https://github.com/BladeWDR/vencord-block-quests>
-
 ## What It Blocks
 
 All layers are enabled by default and can be toggled individually in plugin settings:
