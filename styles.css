@@ -1,0 +1,9 @@
+/* Defensive fallback rules for Discord Quests & Orbs UI surfaces */
+a[href^="/quest-home"],
+a[href^="/quests"],
+a[href*="/discovery/quests"],
+[data-list-item-id$="___quests"],
+[aria-label^="Completed a Quest"],
+[aria-label*="Orbs Apprentice"] {
+    display: none !important;
+}
