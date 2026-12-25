@@ -13,22 +13,81 @@ All layers are enabled by default and can be toggled individually in plugin sett
 - **Discord Orbs**: Hides the Account Popout Orbs Wallet menu row, Orbs profile introduction coachmark, OrbWallet popout, Shop/Gift Orbs reward tags, and blocks Virtual Currency balance and Orb Challenges API fetches.
 - **Managed CSS Fallback**: Applies a lightweight managed stylesheet (`styles.css?managed`) that cleans up automatically when disabled.
 
-## Setup with Vencord & Vesktop
+## Installation
 
-1. Clone this repository directly into Vencord's `src/userplugins/blockQuests` directory:
-   ```bash
-   git clone https://github.com/BladeWDR/vencord-block-quests /path/to/Vencord/src/userplugins/blockQuests
-   ```
-   Or clone it elsewhere and symlink it:
-   ```bash
-   ln -s /path/to/vencord-block-quests /path/to/Vencord/src/userplugins/blockQuests
-   ```
-   *(If symlinked outside the Vencord repo, add a local gitignored `tsconfig.json` in this directory containing `{"extends": "../Vencord/tsconfig.json"}` so `esbuild` resolves Vencord's path aliases.)*
-2. Build Vencord:
-   ```bash
-   cd /path/to/Vencord
-   pnpm build --dev
-   ```
-3. In **Vesktop**, open **Settings → Developer Settings → Vencord Location**, select `/path/to/Vencord/dist`, and fully restart Vesktop.
-4. Enable **BlockQuests** in **Settings → Vencord → Plugins** and restart Vesktop.
-   *(Note: After rebuilding Vencord, fully quit and reopen Vesktop rather than using `Cmd+R`, since Vesktop's main process caches `vencordDesktopRenderer.js` until restart.)*
+Because Vencord does not load third-party plugins at runtime, installing a userplugin requires building Vencord from source.
+
+### Prerequisites
+
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) (v22 or newer)
+- [pnpm](https://pnpm.io/) (`npm install -g pnpm`)
+
+### 1. Clone Vencord & Add `BlockQuests`
+
+```bash
+git clone https://github.com/Vendicated/Vencord
+cd Vencord
+pnpm install --frozen-lockfile
+
+mkdir -p src/userplugins
+git clone https://github.com/BladeWDR/vencord-block-quests src/userplugins/blockQuests
+```
+
+### 2. Build Vencord
+
+```bash
+pnpm build
+```
+
+*(For a browser extension build, run `pnpm buildWeb` instead. For a portable cross-platform `dist/` folder you can reuse across multiple Vesktop machines without Node/pnpm, run `pnpm buildStandalone`.)*
+
+### 3. Load Your Build Into Discord
+
+- **Vesktop (macOS / Linux / Windows):**
+  1. Open **Vesktop Settings → Developer Settings → Vencord Location**.
+  2. Click **Change** and select the `Vencord/dist` folder created in Step 2.
+  3. **Fully quit and relaunch Vesktop** (do not use `Cmd+R` / `Ctrl+R`, as Vesktop caches the renderer bundle until a full restart).
+- **Official Discord Desktop App (Stable / PTB / Canary):**
+  1. Run `pnpm inject` inside the `Vencord` directory and choose your Discord installation.
+  2. Fully restart Discord.
+- **Browser Extension:**
+  - Load `Vencord/dist/chromium-unpacked` (Chrome/Edge/Brave) or `Vencord/dist/firefox-unpacked` (Firefox) as an unpacked/temporary extension.
+
+### 4. Enable the Plugin
+
+1. Open **User Settings → Vencord → Plugins**.
+2. Search for **BlockQuests**, toggle it **ON**, and restart Discord/Vesktop.
+3. Click the gear icon on **BlockQuests** if you want to customize individual blocking layers (all are enabled by default).
+
+## Updating
+
+To update both Vencord and `BlockQuests`:
+
+```bash
+cd Vencord
+git pull
+pnpm install --frozen-lockfile
+git -C src/userplugins/blockQuests pull
+pnpm build
+```
+
+Then fully quit and relaunch Discord/Vesktop.
+
+## Development (Symlinked Repo)
+
+If you prefer keeping `vencord-block-quests` in a separate directory and symlinking it into Vencord:
+
+```bash
+ln -s /path/to/vencord-block-quests /path/to/Vencord/src/userplugins/blockQuests
+```
+
+Add a local (gitignored) `tsconfig.json` inside `vencord-block-quests` so `esbuild` resolves Vencord's path aliases across the symlink:
+
+```json
+{
+    "extends": "../Vencord/tsconfig.json"
+}
+```
+
+Then run `pnpm build --dev` in `/path/to/Vencord` and fully restart Vesktop to test changes.
